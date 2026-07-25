@@ -1,5 +1,4 @@
 // Como boa prática não é necessário declarar valores de variaveis que dá para inferir
-
 const produto: string = "Livro";
 const preco: number = 200;
 
@@ -98,3 +97,5 @@ if (input) {
  * - Tomar cuidado ao pegar fazer métodos que chamem váriaveis que podem ou não existir na página atual, o ideal nesse
  * cenário é confirmar a existência do elemento para não quebrar o código
  */
+
+export {};
