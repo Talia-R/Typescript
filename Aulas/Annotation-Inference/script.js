@@ -72,3 +72,11 @@ function totalMudou() {
 if (input) {
     input.addEventListener('keyup', totalMudou);
 }
+/**
+ * Aprendizados:
+ * - Anotar tipo de dado na declaração de função
+ * - Ficar atenta ao tipo de dado que vai usar, se declarou como Number observar onde ter possíveis usos como String para
+ * fazer casting
+ * - Tomar cuidado ao pegar fazer métodos que chamem váriaveis que podem ou não existir na página atual, o ideal nesse
+ * cenário é confirmar a existência do elemento para não quebrar o código
+ */ 
