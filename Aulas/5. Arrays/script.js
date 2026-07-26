@@ -45,4 +45,7 @@
   `;
         });
     }
+    /** Para lembrar:
+     * - Dois jeitos de declaração de tipo quando se é array: cursos: Array<Curso> || cursos: Curso[]
+     */
 }
