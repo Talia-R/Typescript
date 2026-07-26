@@ -23,4 +23,28 @@
     }
     // printarCategoria("teste");
     pintarCategoria("design");
+    // Exercicio
+    async function fetchProduct() {
+        const response = await fetch('https://api.origamid.dev/json/notebook.json');
+        const data = await response.json();
+        showProduct(data);
+    }
+    fetchProduct();
+    function showProduct(data) {
+        document.body.innerHTML = `
+    <div>
+      <h2>${data.nome}</h2>
+      <p>${data.preco}</p>
+      <p>${data.descricao}</p>
+      <p>${data.garantia}</p>
+      <p>${data.seguroAcidentes}</p>
+      <h3>${data.empresaFabricante.nome}</h3>
+      <p>${data.empresaFabricante.fundacao}</p>
+      <p>${data.empresaFabricante.pais}</p>
+      <h3>${data.empresaMontadora.nome}</h3>
+      <p>${data.empresaMontadora.fundacao}</p>
+      <p>${data.empresaMontadora.pais}</p>
+    </div>
+  `;
+    }
 }

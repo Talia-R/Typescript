@@ -1,12 +1,17 @@
 {
-
-  type Produto = {
+  interface InterfaceProduto {
     nome: string;
     preco: number;
     teclado: boolean;
   }
 
-  function preencherDados(dados: Produto) {
+  type TypeProduto = {
+    nome: string;
+    preco: number;
+    teclado: boolean;
+  }
+
+  function preencherDados(dados: InterfaceProduto) {
     document.body.innerHTML += `
       <div>
       <h2>${dados.nome}</h2>
@@ -16,7 +21,7 @@
     `
   }
 
-  const computador: Produto = {
+  const computador: InterfaceProduto = {
     nome: "Computador",
     preco: 2000,
     teclado: true
@@ -28,12 +33,58 @@
 
   function pintarCategoria(categoria: Categorias) {
     console.log(categoria);
-    if(categoria === 'design') {
+    if (categoria === 'design') {
       console.log("Pintar vermelho.");
-      
+
     }
   }
 
   // printarCategoria("teste");
   pintarCategoria("design");
+
+  // Exercicio
+  async function fetchProduct() {
+    const response = await fetch('https://api.origamid.dev/json/notebook.json');
+    const data = await response.json();
+    showProduct(data);
+  }
+
+  fetchProduct();
+
+  interface Empresa {
+    nome: string,
+    fundacao: number,
+    pais: string
+  }
+
+  interface Item {
+    nome: string,
+    preco: number,
+    descricao: string,
+    garantia: string,
+    seguroAcidentes: boolean,
+    empresaFabricante: Empresa,
+    empresaMontadora: Empresa
+  }
+
+  function showProduct(data: Item) {
+    document.body.innerHTML = `
+    <div>
+      <h2>${data.nome}</h2>
+      <p>${data.preco}</p>
+      <p>${data.descricao}</p>
+      <p>${data.garantia}</p>
+      <p>${data.seguroAcidentes}</p>
+      <h3>${data.empresaFabricante.nome}</h3>
+      <p>${data.empresaFabricante.fundacao}</p>
+      <p>${data.empresaFabricante.pais}</p>
+      <h3>${data.empresaMontadora.nome}</h3>
+      <p>${data.empresaMontadora.fundacao}</p>
+      <p>${data.empresaMontadora.pais}</p>
+    </div>
+  `;
+  }
+
+
+
 }
