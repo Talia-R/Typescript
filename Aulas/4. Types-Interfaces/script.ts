@@ -88,6 +88,5 @@
   /** Para lembrar
    * - É bom usar type para dados mais diretos e Interface quando é um objeto
    * - Dá para filtrar o tipo logo na declaração da interface ao invés de usar um tipo de dado, usa string escrita: nivel: "iniciante" | "avancado",
-
    */
 }
