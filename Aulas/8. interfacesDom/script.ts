@@ -22,5 +22,7 @@
    * Jeitos de verificar classe ancestral:
    * 1) console.dir(elemento) e procura o prototype no final da classe
    * 2) console.dir(elemento.__proto__.__proto__. ...) nao funciona em todos browsers | péssimo jeito de fazer só usa para debbugar
+   * 
+   * Att: interface não pega no instaceof, só classes
    */
 }
